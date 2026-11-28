@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.0 — 2026-11-28
+
+- `ImageChoiceCard`: a radio-style choice card with a picture slot (image URL or fallback node), title, description and an optional link action; theme colours from `useUi` (KEFI-TPL-1 A).
+
 ## 1.5.1 — 2026-11-26
 
 - Release fix: the `@dloizides/ui-feedback` devDependency comes from the registry (^1.28.0), so the CI release resolves it; ships the 1.5.0 `InfoTip` (KEFI-PPQ-1).
