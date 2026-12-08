@@ -78,13 +78,17 @@
   "peerDependencies": {
     "@dloizides/ui-feedback": ">=1.2.0",
     "react": ">=17.0.0",
-    "react-native": ">=0.74.0"
+    "react-native": ">=0.74.0",
+    "react-dom": ">=17.0.0"
   },
   "peerDependenciesMeta": {
     "@dloizides/ui-feedback": {
       "optional": true
     },
     "react-native": {
+      "optional": true
+    },
+    "react-dom": {
       "optional": true
     }
   },

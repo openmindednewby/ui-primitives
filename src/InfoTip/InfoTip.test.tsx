@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
+import { Platform } from 'react-native';
 
 import { UiProvider, type UiTheme, type UiValue } from '@dloizides/ui-feedback';
 
@@ -117,6 +118,15 @@ describe('InfoTip', () => {
     expect(bubble()).not.toBeNull();
   });
 
+  it('on a pointer press on the trigger while open, keeps the tip open', () => {
+    renderTip();
+    fireEvent.click(trigger());
+
+    fireEvent.pointerDown(trigger());
+
+    expect(bubble()).not.toBeNull();
+  });
+
   it('with children, uses them as the trigger named by the label', () => {
     renderTip(<span>Registered at 25.00</span>);
 
@@ -132,5 +142,49 @@ describe('InfoTip', () => {
     fireEvent.click(screen.getByLabelText('Price details'));
 
     expect(screen.getByText(TIP_TEXT)).toBeInTheDocument();
+  });
+
+  it('when open on web, renders the tip in a fixed layer outside its root so no chart paints over it', () => {
+    renderTip();
+
+    fireEvent.click(trigger());
+
+    const shown = bubble() as HTMLElement;
+    expect(screen.getByTestId('tip').contains(shown)).toBe(false);
+    expect(shown.parentElement).toBe(document.body);
+    expect(getComputedStyle(shown).position).toBe('fixed');
+  });
+
+  it('when open on web, places the tip from the trigger position', () => {
+    renderTip();
+
+    fireEvent.click(trigger());
+
+    const style = getComputedStyle(bubble() as HTMLElement);
+    expect(style.left).toBe('8px');
+    expect(style.top).toBe('4px');
+  });
+
+  it('on a scroll while open, keeps the tip open and placed', () => {
+    renderTip();
+    fireEvent.click(trigger());
+
+    act(() => {
+      document.dispatchEvent(new Event('scroll'));
+    });
+
+    expect(getComputedStyle(bubble() as HTMLElement).position).toBe('fixed');
+  });
+
+  it('on native, renders the tip inside its root', () => {
+    const os = Platform.OS;
+    Object.defineProperty(Platform, 'OS', { value: 'ios', configurable: true, writable: true });
+    renderTip();
+
+    fireEvent.click(trigger());
+
+    const inside = screen.getByTestId('tip').contains(bubble());
+    Object.defineProperty(Platform, 'OS', { value: os, configurable: true, writable: true });
+    expect(inside).toBe(true);
   });
 });

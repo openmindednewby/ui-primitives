@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.0
+
+- InfoTip: on web the open tip renders in a fixed layer portalled to the document body, placed from its trigger, flipped above when the room below is short and kept inside the viewport, so no chart or card paints over it.
+
 ## 1.6.0 — 2026-11-28
 
 - `ImageChoiceCard`: a radio-style choice card with a picture slot (image URL or fallback node), title, description and an optional link action; theme colours from `useUi` (KEFI-TPL-1 A).

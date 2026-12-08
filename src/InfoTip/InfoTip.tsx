@@ -1,10 +1,12 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import { createPortal } from 'react-dom';
 
 import { useUi } from '@dloizides/ui-feedback';
 
 import { useInfoTipDismiss } from './useInfoTipDismiss';
+import { useInfoTipPlacement } from './useInfoTipPlacement';
 
 const MIN_TARGET_PX = 44;
 const GLYPH_SIZE = 20;
@@ -15,6 +17,7 @@ const BUBBLE_MAX_WIDTH = 320;
 const BUBBLE_RADIUS = 12;
 const BUBBLE_PADDING = 12;
 const BUBBLE_Z_INDEX = 20;
+const WEB_LAYER_Z_INDEX = 2147483000;
 const BUBBLE_SHADOW_RADIUS = 12;
 const BUBBLE_SHADOW_OFFSET_Y = 4;
 const BUBBLE_SHADOW_OPACITY = 0.16;
@@ -37,6 +40,8 @@ interface OpenState {
 }
 
 const CLOSED: OpenState = { pinned: false, hovered: false, focused: false };
+const WEB_LAYER: ViewStyle = { position: 'fixed' as unknown as ViewStyle['position'], zIndex: WEB_LAYER_Z_INDEX };
+const UNPLACED: ViewStyle = { opacity: 0, top: 0, left: 0 };
 
 const styles = StyleSheet.create({
   root: { position: 'relative', alignSelf: 'flex-start' },
@@ -50,13 +55,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   glyphText: { fontSize: GLYPH_FONT_SIZE, fontWeight: '700' },
+  inTree: { position: 'absolute', top: '100%', left: 0, zIndex: BUBBLE_Z_INDEX, minWidth: BUBBLE_MIN_WIDTH, maxWidth: BUBBLE_MAX_WIDTH },
   bubble: {
-    position: 'absolute',
-    top: '100%',
-    left: 0,
-    zIndex: BUBBLE_Z_INDEX,
-    minWidth: BUBBLE_MIN_WIDTH,
-    maxWidth: BUBBLE_MAX_WIDTH,
     padding: BUBBLE_PADDING,
     borderRadius: BUBBLE_RADIUS,
     borderWidth: 1,
@@ -73,10 +73,13 @@ const suffixed = (testID: string | undefined, suffix: string): string | undefine
 export const InfoTip = ({ label, accessibilityHint, content, children, testID }: InfoTipProps): React.ReactElement => {
   const { theme } = useUi();
   const rootRef = useRef<View>(null);
+  const bubbleRef = useRef<View>(null);
   const [state, setState] = useState<OpenState>(CLOSED);
   const open = state.pinned || state.hovered || state.focused;
   const close = useCallback((): void => setState(CLOSED), []);
-  useInfoTipDismiss(open, rootRef, close);
+  useInfoTipDismiss(open, rootRef, bubbleRef, close);
+  const placement = useInfoTipPlacement(open, rootRef, bubbleRef);
+  const onWeb = Platform.OS === 'web';
 
   const colors = useMemo(
     () => ({
@@ -87,6 +90,11 @@ export const InfoTip = ({ label, accessibilityHint, content, children, testID }:
     [theme.colors],
   );
   const set = (patch: Partial<OpenState>): void => setState((prev) => ({ ...prev, ...patch }));
+  const bubble = (layer: ViewStyle | ViewStyle[]): React.ReactElement => (
+    <View ref={bubbleRef} role="tooltip" style={[styles.bubble, colors.bubble, layer]} testID={suffixed(testID, BUBBLE_SUFFIX)}>
+      {content}
+    </View>
+  );
 
   return (
     <View ref={rootRef} style={styles.root} testID={testID}>
@@ -109,11 +117,8 @@ export const InfoTip = ({ label, accessibilityHint, content, children, testID }:
           </View>
         )}
       </Pressable>
-      {open ? (
-        <View role="tooltip" style={[styles.bubble, colors.bubble]} testID={suffixed(testID, BUBBLE_SUFFIX)}>
-          {content}
-        </View>
-      ) : null}
+      {open && !onWeb ? bubble(styles.inTree) : null}
+      {open && onWeb ? createPortal(bubble([WEB_LAYER, placement ?? UNPLACED]), document.body) : null}
     </View>
   );
 };
