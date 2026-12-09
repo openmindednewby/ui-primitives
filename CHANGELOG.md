@@ -6,23 +6,23 @@
 
 ## 1.6.0 — 2026-11-28
 
-- `ImageChoiceCard`: a radio-style choice card with a picture slot (image URL or fallback node), title, description and an optional link action; theme colours from `useUi` (KEFI-TPL-1 A).
+- `ImageChoiceCard`: a radio-style choice card with a picture slot (image URL or fallback node), title, description and an optional link action; theme colours from `useUi`.
 
 ## 1.5.1 — 2026-11-26
 
-- Release fix: the `@dloizides/ui-feedback` devDependency comes from the registry (^1.28.0), so the CI release resolves it; ships the 1.5.0 `InfoTip` (KEFI-PPQ-1).
+- Release fix: the `@dloizides/ui-feedback` devDependency comes from the registry (^1.28.0), so the CI release resolves it; ships the 1.5.0 `InfoTip`.
 
 ## 1.5.0 — 2026-11-26
 
-- New `InfoTip`: a 44x44 trigger (an (i) glyph or custom children) that shows a themed tooltip on hover, focus or press; Esc or an outside press closes it (KEFI-PPQ-1).
+- New `InfoTip`: a 44x44 trigger (an (i) glyph or custom children) that shows a themed tooltip on hover, focus or press; Esc or an outside press closes it.
 
 ## 1.4.1 — 2026-09-27
 
-- `deriveInitials` skips punctuation-only joiner words: "Jimmy & Ismini" -> "JI", not "J&" (KEFI-PEOPLE-1 T21).
+- `deriveInitials` skips punctuation-only joiner words: "Jimmy & Ismini" -> "JI", not "J&".
 
 ## 1.4.0 — 2026-09-27
 
-- Export `deriveInitials` (the Avatar initials rule) from the package index, so apps stop re-implementing it (KEFI-PEOPLE-1 T21).
+- Export `deriveInitials` (the Avatar initials rule) from the package index, so apps stop re-implementing it.
 
 ## 1.3.0 — 2026-08-02
 
