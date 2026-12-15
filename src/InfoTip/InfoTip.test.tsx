@@ -4,6 +4,7 @@ import { Platform } from 'react-native';
 import { UiProvider, type UiTheme, type UiValue } from '@dloizides/ui-feedback';
 
 import { InfoTip } from './InfoTip';
+import { InfoTipSide } from './InfoTipSide';
 
 const theme: UiTheme = {
   colors: {
@@ -186,5 +187,60 @@ describe('InfoTip', () => {
     const inside = screen.getByTestId('tip').contains(bubble());
     Object.defineProperty(Platform, 'OS', { value: os, configurable: true, writable: true });
     expect(inside).toBe(true);
+  });
+
+  it('with text and title, shows both in the tip', () => {
+    render(
+      <UiProvider theme={theme} t={t}>
+        <InfoTip accessibilityHint="Shows the details" label="Price details" testID="tip" text={TIP_TEXT} title="Price" />
+      </UiProvider>,
+    );
+
+    fireEvent.click(trigger());
+
+    expect(screen.getByText('Price')).toBeInTheDocument();
+    expect(screen.getByText(TIP_TEXT)).toBeInTheDocument();
+  });
+
+  it('when open, fills the ring with the primary colour', () => {
+    renderTip();
+    const closedFill = getComputedStyle(screen.getByTestId('tip-glyph')).backgroundColor;
+
+    fireEvent.click(trigger());
+
+    expect(closedFill).not.toBe('rgb(0, 95, 115)');
+    expect(getComputedStyle(screen.getByTestId('tip-glyph')).backgroundColor).toBe('rgb(0, 95, 115)');
+  });
+
+  it('with no children, draws the ring in the primary colour', () => {
+    renderTip();
+
+    const ring = getComputedStyle(screen.getByTestId('tip-glyph'));
+
+    expect(ring.borderTopColor).toMatch(/0,\s?95,\s?115/);
+  });
+
+  it('with side Top on web, places the tip above the trigger', () => {
+    render(
+      <UiProvider theme={theme} t={t}>
+        <InfoTip accessibilityHint="Shows the details" label="Price details" placement={InfoTipSide.Top} testID="tip" text={TIP_TEXT} />
+      </UiProvider>,
+    );
+
+    fireEvent.click(trigger());
+
+    expect(getComputedStyle(bubble() as HTMLElement).bottom).not.toBe('');
+  });
+
+  it('with reduced motion, shows the open tip still at full opacity', () => {
+    const original = window.matchMedia;
+    window.matchMedia = ((query: string) => ({ matches: query.includes('reduce'), media: query, addEventListener: () => undefined, removeEventListener: () => undefined })) as unknown as typeof window.matchMedia;
+    renderTip();
+
+    fireEvent.click(trigger());
+
+    const opacity = getComputedStyle(screen.getByTestId('tip-motion')).opacity;
+    window.matchMedia = original;
+    expect(opacity).toBe('1');
   });
 });

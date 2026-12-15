@@ -1,3 +1,5 @@
+import { InfoTipSide } from './InfoTipSide';
+
 const TIP_GAP = 4;
 const VIEWPORT_MARGIN = 8;
 const TIP_MIN_WIDTH = 220;
@@ -23,15 +25,24 @@ export interface InfoTipPlacement {
   bottom?: number;
 }
 
-/** Places the tip under its trigger, above it when the room below is too short, always inside the viewport width. */
-export function placeInfoTip(anchor: InfoTipRect, viewport: InfoTipViewport, tipHeight: number): InfoTipPlacement {
+const fitsAbove = (anchor: InfoTipRect, viewport: InfoTipViewport, tipHeight: number): boolean => {
+  const roomBelow = viewport.height - (anchor.y + anchor.height);
+  return roomBelow < tipHeight + TIP_GAP && anchor.y > roomBelow;
+};
+
+/** Places the tip on the asked side; on Auto under its trigger, above when short of room; always inside the viewport width. */
+export function placeInfoTip(
+  anchor: InfoTipRect,
+  viewport: InfoTipViewport,
+  tipHeight: number,
+  side: InfoTipSide = InfoTipSide.Auto,
+): InfoTipPlacement {
   const maxWidth = Math.min(TIP_MAX_WIDTH, viewport.width - 2 * VIEWPORT_MARGIN);
   const minWidth = Math.min(TIP_MIN_WIDTH, maxWidth);
   const left = Math.max(VIEWPORT_MARGIN, Math.min(anchor.x, viewport.width - VIEWPORT_MARGIN - maxWidth));
-  const anchorBottom = anchor.y + anchor.height;
-  const roomBelow = viewport.height - anchorBottom;
-  if (roomBelow < tipHeight + TIP_GAP && anchor.y > roomBelow) {
+  const above = side === InfoTipSide.Auto ? fitsAbove(anchor, viewport, tipHeight) : side === InfoTipSide.Top;
+  if (above) {
     return { left, maxWidth, minWidth, bottom: viewport.height - anchor.y + TIP_GAP };
   }
-  return { left, maxWidth, minWidth, top: anchorBottom + TIP_GAP };
+  return { left, maxWidth, minWidth, top: anchor.y + anchor.height + TIP_GAP };
 }

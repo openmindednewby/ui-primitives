@@ -2,6 +2,7 @@ import { useLayoutEffect, useState, type RefObject } from 'react';
 
 import { Platform } from 'react-native';
 
+import type { InfoTipSide } from './InfoTipSide';
 import { placeInfoTip, type InfoTipPlacement } from './placeInfoTip';
 
 const rectOf = (ref: RefObject<unknown>): DOMRect => (ref.current as HTMLElement).getBoundingClientRect();
@@ -11,6 +12,7 @@ export function useInfoTipPlacement(
   open: boolean,
   anchorRef: RefObject<unknown>,
   bubbleRef: RefObject<unknown>,
+  side: InfoTipSide,
 ): InfoTipPlacement | null {
   const [placement, setPlacement] = useState<InfoTipPlacement | null>(null);
 
@@ -18,7 +20,7 @@ export function useInfoTipPlacement(
     if (!open || Platform.OS !== 'web') {return undefined;}
     const place = (): void => {
       const viewport = { width: window.innerWidth, height: window.innerHeight };
-      setPlacement(placeInfoTip(rectOf(anchorRef), viewport, rectOf(bubbleRef).height));
+      setPlacement(placeInfoTip(rectOf(anchorRef), viewport, rectOf(bubbleRef).height, side));
     };
     place();
     document.addEventListener('scroll', place, true);
@@ -28,7 +30,7 @@ export function useInfoTipPlacement(
       window.removeEventListener('resize', place);
       setPlacement(null);
     };
-  }, [open, anchorRef, bubbleRef]);
+  }, [open, anchorRef, bubbleRef, side]);
 
   return placement;
 }

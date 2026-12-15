@@ -1,3 +1,4 @@
+import { InfoTipSide } from './InfoTipSide';
 import { placeInfoTip } from './placeInfoTip';
 
 const PHONE = { width: 360, height: 640 };
@@ -43,5 +44,21 @@ describe('placeInfoTip', () => {
     const placement = placeInfoTip(anchor, { width: 200, height: 640 }, 120);
 
     expect(placement).toEqual({ left: 8, top: 148, maxWidth: 184, minWidth: 184 });
+  });
+
+  it('with side Top and room below, places the tip above the trigger', () => {
+    const anchor = { x: 40, y: 300, width: 44, height: 44 };
+
+    const placement = placeInfoTip(anchor, DESKTOP, 120, InfoTipSide.Top);
+
+    expect(placement).toEqual({ left: 40, bottom: 504, maxWidth: 320, minWidth: 220 });
+  });
+
+  it('with side Bottom and no room below, keeps the tip under the trigger', () => {
+    const anchor = { x: 40, y: 680, width: 44, height: 44 };
+
+    const placement = placeInfoTip(anchor, DESKTOP, 120, InfoTipSide.Bottom);
+
+    expect(placement.top).toBe(728);
   });
 });
