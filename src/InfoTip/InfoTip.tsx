@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useCallback, useId, useRef, useState } from 'react';
 
 import { Platform, Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
 import { createPortal } from 'react-dom';
@@ -62,6 +62,7 @@ export const InfoTip = ({
 }: InfoTipProps): React.ReactElement => {
   const rootRef = useRef<View>(null);
   const bubbleRef = useRef<View>(null);
+  const bubbleId = useId();
   const [state, setState] = useState<OpenState>(CLOSED);
   const open = state.pinned || state.hovered || state.focused;
   const close = useCallback((): void => setState(CLOSED), []);
@@ -70,7 +71,7 @@ export const InfoTip = ({
   const onWeb = Platform.OS === 'web';
   const set = (patch: Partial<OpenState>): void => setState((prev) => ({ ...prev, ...patch }));
   const bubble = (above: boolean, layer: ViewStyle | ViewStyle[]): React.ReactElement => (
-    <InfoTipBubble ref={bubbleRef} above={above} content={content} layer={layer} testID={testID} text={text} title={title} />
+    <InfoTipBubble id={bubbleId} ref={bubbleRef} above={above} content={content} layer={layer} testID={testID} text={text} title={title} />
   );
   const nativeAbove = placement === InfoTipSide.Top;
 
@@ -81,6 +82,8 @@ export const InfoTip = ({
         accessibilityLabel={label}
         accessibilityRole="button"
         accessibilityState={{ expanded: open }}
+        aria-expanded={open}
+        {...(open ? { 'aria-describedby': bubbleId } : {})}
         style={styles.trigger}
         testID={suffixed(testID, TRIGGER_SUFFIX)}
         onBlur={() => set({ focused: false })}
