@@ -26,6 +26,8 @@ export interface InfoTipBubbleProps {
   title?: string;
   text?: string;
   content?: React.ReactNode;
+  textKeys: object;
+  textRef: React.Ref<View>;
   testID?: string;
 }
 
@@ -42,7 +44,7 @@ const suffixed = (testID: string | undefined, suffix: string): string | undefine
   testID === undefined ? undefined : `${testID}${suffix}`;
 
 /** The dark ink tip with a caret that fades in and lifts 6 px (still with reduced motion). */
-export const InfoTipBubble = forwardRef<View, InfoTipBubbleProps>(({ above, id, layer, title, text, content, testID }, ref) => {
+export const InfoTipBubble = forwardRef<View, InfoTipBubbleProps>(({ above, id, layer, title, text, content, textKeys, textRef, testID }, ref) => {
   const { theme } = useUi();
   const lift = useLiftIn(useReducedMotion());
   const ink = { backgroundColor: theme.colors.text };
@@ -55,7 +57,7 @@ export const InfoTipBubble = forwardRef<View, InfoTipBubbleProps>(({ above, id, 
         testID={suffixed(testID, '-motion')}
       >
         <View style={[styles.caret, ink, above ? styles.caretBottom : styles.caretTop]} />
-        <View style={[styles.bubble, ink, Platform.OS === 'web' ? SCROLLS : null]}>
+        <View ref={textRef} {...textKeys} testID={suffixed(testID, '-text')} style={[styles.bubble, ink, Platform.OS === 'web' ? SCROLLS : null]}>
           {title !== undefined && title !== '' ? <Text style={[styles.title, onInk]}>{title}</Text> : null}
           {text !== undefined && text !== '' ? <Text style={[styles.text, onInk]}>{text}</Text> : null}
           {content}

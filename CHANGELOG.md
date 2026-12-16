@@ -3,6 +3,8 @@
 ## 1.9.0
 
 - `InfoTip`: on web a text longer than the screen has room for is capped to the larger side and scrolls, so the tip never runs off the viewport. The trigger now carries `aria-expanded` and, while open, `aria-describedby` pointing at the tip. No prop changes. Story `InfoTipLongText.showcase.tsx`.
+- `InfoTip`: with a keyboard, Tab moves into a text that scrolls, so the arrow keys scroll it; Tab goes on from there, Shift and Tab or Escape goes back to the `?`.
+- Peers `react` and `react-dom` are now `>=18.0.0`: `InfoTip` uses `useId`.
 
 ## 1.8.0
 

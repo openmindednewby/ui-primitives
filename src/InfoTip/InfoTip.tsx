@@ -8,6 +8,7 @@ import { InfoTipGlyph } from './InfoTipGlyph';
 import { InfoTipSide } from './InfoTipSide';
 import { useInfoTipDismiss } from './useInfoTipDismiss';
 import { useInfoTipPlacement } from './useInfoTipPlacement';
+import { useInfoTipScrollFocus } from './useInfoTipScrollFocus';
 
 const MIN_TARGET_PX = 44;
 const BUBBLE_MIN_WIDTH = 220;
@@ -62,6 +63,8 @@ export const InfoTip = ({
 }: InfoTipProps): React.ReactElement => {
   const rootRef = useRef<View>(null);
   const bubbleRef = useRef<View>(null);
+  const triggerRef = useRef<View>(null);
+  const textRef = useRef<View>(null);
   const bubbleId = useId();
   const [state, setState] = useState<OpenState>(CLOSED);
   const open = state.pinned || state.hovered || state.focused;
@@ -70,14 +73,19 @@ export const InfoTip = ({
   const placed = useInfoTipPlacement(open, rootRef, bubbleRef, placement);
   const onWeb = Platform.OS === 'web';
   const set = (patch: Partial<OpenState>): void => setState((prev) => ({ ...prev, ...patch }));
+  const { onTriggerKey, onTextKey } = useInfoTipScrollFocus(triggerRef, textRef);
+  const triggerKeys = onWeb ? { onKeyDown: onTriggerKey } : {};
+  const textKeys = onWeb ? { onBlur: () => set({ focused: false }), onFocus: () => set({ focused: true }), onKeyDown: onTextKey, tabIndex: -1 as const } : {};
   const bubble = (above: boolean, layer: ViewStyle | ViewStyle[]): React.ReactElement => (
-    <InfoTipBubble id={bubbleId} ref={bubbleRef} above={above} content={content} layer={layer} testID={testID} text={text} title={title} />
+    <InfoTipBubble id={bubbleId} ref={bubbleRef} above={above} content={content} layer={layer} testID={testID} text={text} textKeys={textKeys} textRef={textRef} title={title} />
   );
   const nativeAbove = placement === InfoTipSide.Top;
 
   return (
     <View ref={rootRef} style={styles.root} testID={testID}>
       <Pressable
+        ref={triggerRef}
+        {...triggerKeys}
         accessibilityHint={accessibilityHint}
         accessibilityLabel={label}
         accessibilityRole="button"
