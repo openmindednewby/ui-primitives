@@ -17,7 +17,7 @@ const CARET_ROTATION = '45deg';
 const TEXT_SIZE = 13;
 const TEXT_LINE = 18;
 const TITLE_GAP = 2;
-const SCROLL_WHEN_LONG = (Platform.OS === 'web' ? 'auto' : 'visible') as ViewStyle['overflow'];
+const SCROLLS: ViewStyle = { overflow: 'auto' as ViewStyle['overflow'] };
 
 export interface InfoTipBubbleProps {
   above: boolean;
@@ -30,7 +30,7 @@ export interface InfoTipBubbleProps {
 }
 
 const styles = StyleSheet.create({
-  bubble: { paddingHorizontal: BUBBLE_PAD_X, paddingVertical: BUBBLE_PAD_Y, borderRadius: BUBBLE_RADIUS, flexShrink: 1, overflow: SCROLL_WHEN_LONG },
+  bubble: { paddingHorizontal: BUBBLE_PAD_X, paddingVertical: BUBBLE_PAD_Y, borderRadius: BUBBLE_RADIUS, flexShrink: 1 },
   caret: { position: 'absolute', left: CARET_INSET, width: CARET_SIZE, height: CARET_SIZE, transform: [{ rotate: CARET_ROTATION }] },
   caretTop: { top: CARET_OFFSET },
   caretBottom: { bottom: CARET_OFFSET },
@@ -55,7 +55,7 @@ export const InfoTipBubble = forwardRef<View, InfoTipBubbleProps>(({ above, id, 
         testID={suffixed(testID, '-motion')}
       >
         <View style={[styles.caret, ink, above ? styles.caretBottom : styles.caretTop]} />
-        <View style={[styles.bubble, ink]}>
+        <View style={[styles.bubble, ink, Platform.OS === 'web' ? SCROLLS : null]}>
           {title !== undefined && title !== '' ? <Text style={[styles.title, onInk]}>{title}</Text> : null}
           {text !== undefined && text !== '' ? <Text style={[styles.text, onInk]}>{text}</Text> : null}
           {content}

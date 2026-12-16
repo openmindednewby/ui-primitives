@@ -23,7 +23,8 @@ module.exports = {
     'src/**/*.ts',
     'src/**/*.tsx',
     '!src/**/*.d.ts',
-    '!src/**/index.ts'
+    '!src/**/index.ts',
+    '!src/showcase/**'
   ],
   coverageThreshold: {
     global: {
