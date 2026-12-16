@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.9.0
+
+- `InfoTip`: on web a text longer than the screen has room for is capped to the larger side and scrolls, so the tip never runs off the viewport. The trigger now carries `aria-expanded` and, while open, `aria-describedby` pointing at the tip. No prop changes. Story `InfoTipLongText.showcase.tsx`.
+
+## 1.8.0
+
+- `InfoTip`: a primary `?` ring that fills when open, and a dark tip with a caret that lifts in (still with reduced motion); new `text`, `title` and `placement` props.
+
 ## 1.7.0
 
 - InfoTip: on web the open tip renders in a fixed layer portalled to the document body, placed from its trigger, flipped above when the room below is short and kept inside the viewport, so no chart or card paints over it.
