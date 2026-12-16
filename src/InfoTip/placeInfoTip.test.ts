@@ -10,7 +10,7 @@ describe('placeInfoTip', () => {
 
     const placement = placeInfoTip(anchor, DESKTOP, 120);
 
-    expect(placement).toEqual({ left: 40, top: 148, maxWidth: 320, minWidth: 220 });
+    expect(placement).toEqual({ left: 40, top: 148, maxHeight: 644, maxWidth: 320, minWidth: 220 });
   });
 
   it('with too little room below and more above, flips the tip above the trigger', () => {
@@ -18,7 +18,7 @@ describe('placeInfoTip', () => {
 
     const placement = placeInfoTip(anchor, DESKTOP, 120);
 
-    expect(placement).toEqual({ left: 40, bottom: 124, maxWidth: 320, minWidth: 220 });
+    expect(placement).toEqual({ left: 40, bottom: 124, maxHeight: 668, maxWidth: 320, minWidth: 220 });
   });
 
   it('with too little room on both sides but more below, keeps the tip under the trigger', () => {
@@ -43,7 +43,15 @@ describe('placeInfoTip', () => {
 
     const placement = placeInfoTip(anchor, { width: 200, height: 640 }, 120);
 
-    expect(placement).toEqual({ left: 8, top: 148, maxWidth: 184, minWidth: 184 });
+    expect(placement).toEqual({ left: 8, top: 148, maxHeight: 484, maxWidth: 184, minWidth: 184 });
+  });
+
+  it('with a text longer than a phone has room for, caps the tip to the larger side', () => {
+    const anchor = { x: 40, y: 300, width: 44, height: 44 };
+
+    const placement = placeInfoTip(anchor, PHONE, 500);
+
+    expect([placement.bottom, placement.maxHeight]).toEqual([344, 288]);
   });
 
   it('with side Top and room below, places the tip above the trigger', () => {
@@ -51,7 +59,7 @@ describe('placeInfoTip', () => {
 
     const placement = placeInfoTip(anchor, DESKTOP, 120, InfoTipSide.Top);
 
-    expect(placement).toEqual({ left: 40, bottom: 504, maxWidth: 320, minWidth: 220 });
+    expect(placement).toEqual({ left: 40, bottom: 504, maxHeight: 288, maxWidth: 320, minWidth: 220 });
   });
 
   it('with side Bottom and no room below, keeps the tip under the trigger', () => {

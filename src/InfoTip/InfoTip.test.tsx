@@ -50,6 +50,17 @@ describe('InfoTip', () => {
     expect(shown).toBeNull();
   });
 
+  it('for a screen reader, says on the trigger whether the tip is open and points at its text', () => {
+    renderTip();
+    const closed = [trigger().getAttribute('aria-expanded'), trigger().getAttribute('aria-describedby')];
+
+    fireEvent.click(trigger());
+
+    expect(closed).toEqual(['false', null]);
+    expect(trigger()).toHaveAttribute('aria-expanded', 'true');
+    expect(trigger()).toHaveAttribute('aria-describedby', bubble()?.id);
+  });
+
   it('on a trigger press, shows the content as a tooltip', () => {
     renderTip();
 

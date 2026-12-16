@@ -1,6 +1,6 @@
 import React, { forwardRef } from 'react';
 
-import { Animated, StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import { Animated, Platform, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
 
@@ -17,9 +17,11 @@ const CARET_ROTATION = '45deg';
 const TEXT_SIZE = 13;
 const TEXT_LINE = 18;
 const TITLE_GAP = 2;
+const SCROLL_WHEN_LONG = (Platform.OS === 'web' ? 'auto' : 'visible') as ViewStyle['overflow'];
 
 export interface InfoTipBubbleProps {
   above: boolean;
+  id: string;
   layer: ViewStyle | ViewStyle[];
   title?: string;
   text?: string;
@@ -28,7 +30,7 @@ export interface InfoTipBubbleProps {
 }
 
 const styles = StyleSheet.create({
-  bubble: { paddingHorizontal: BUBBLE_PAD_X, paddingVertical: BUBBLE_PAD_Y, borderRadius: BUBBLE_RADIUS },
+  bubble: { paddingHorizontal: BUBBLE_PAD_X, paddingVertical: BUBBLE_PAD_Y, borderRadius: BUBBLE_RADIUS, flexShrink: 1, overflow: SCROLL_WHEN_LONG },
   caret: { position: 'absolute', left: CARET_INSET, width: CARET_SIZE, height: CARET_SIZE, transform: [{ rotate: CARET_ROTATION }] },
   caretTop: { top: CARET_OFFSET },
   caretBottom: { bottom: CARET_OFFSET },
@@ -40,16 +42,16 @@ const suffixed = (testID: string | undefined, suffix: string): string | undefine
   testID === undefined ? undefined : `${testID}${suffix}`;
 
 /** The dark ink tip with a caret that fades in and lifts 6 px (still with reduced motion). */
-export const InfoTipBubble = forwardRef<View, InfoTipBubbleProps>(({ above, layer, title, text, content, testID }, ref) => {
+export const InfoTipBubble = forwardRef<View, InfoTipBubbleProps>(({ above, id, layer, title, text, content, testID }, ref) => {
   const { theme } = useUi();
   const lift = useLiftIn(useReducedMotion());
   const ink = { backgroundColor: theme.colors.text };
   const onInk = { color: theme.colors.background };
 
   return (
-    <View ref={ref} role="tooltip" style={layer} testID={suffixed(testID, '-bubble')}>
+    <View ref={ref} nativeID={id} role="tooltip" style={layer} testID={suffixed(testID, '-bubble')}>
       <Animated.View
-        style={{ opacity: lift.opacity, transform: [{ translateY: lift.translateY }] }}
+        style={{ flexShrink: 1, opacity: lift.opacity, transform: [{ translateY: lift.translateY }] }}
         testID={suffixed(testID, '-motion')}
       >
         <View style={[styles.caret, ink, above ? styles.caretBottom : styles.caretTop]} />
