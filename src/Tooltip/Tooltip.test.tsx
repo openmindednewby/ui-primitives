@@ -1,7 +1,9 @@
 import { act, fireEvent, screen } from '@testing-library/react';
+import { Platform } from 'react-native';
 
 import { renderWithUi } from '../testing/renderWithUi';
 import { Tooltip } from './Tooltip';
+import { TooltipOpenOn } from './TooltipOpenOn';
 
 const TIP_TEXT = 'Copy the full id';
 
@@ -17,6 +19,20 @@ function renderTooltip(): void {
 }
 
 const bubble = (): HTMLElement | null => screen.queryByTestId('tip-bubble');
+
+function setOs(os: string): void {
+  Object.defineProperty(Platform, 'OS', { value: os, configurable: true, writable: true });
+}
+
+function tapOnNative(openOn?: TooltipOpenOn): boolean {
+  const os = Platform.OS;
+  setOs('ios');
+  renderWithUi(<Tooltip openOn={openOn} testID="tip" text={TIP_TEXT}><span>x</span></Tooltip>);
+  fireEvent.click(screen.getByText('x'));
+  const shown = bubble() !== null;
+  setOs(os);
+  return shown;
+}
 
 describe('Tooltip', () => {
   it('with no interaction, shows no tip', () => {
@@ -78,5 +94,25 @@ describe('Tooltip', () => {
     fireEvent.pointerEnter(screen.getByTestId('tip'));
 
     expect(screen.getByRole('tooltip')).toHaveTextContent(`Case id${TIP_TEXT}`);
+  });
+
+  it('with a style, applies it after the root style so the caller can stretch the wrapper', () => {
+    renderWithUi(<Tooltip style={{ alignSelf: 'stretch' }} testID="tip" text={TIP_TEXT}><span>x</span></Tooltip>);
+
+    const root = screen.getByTestId('tip');
+
+    expect(getComputedStyle(root).alignSelf).toBe('stretch');
+  });
+
+  it('on native with open on press, opens the tip on a tap', () => {
+    const shown = tapOnNative(TooltipOpenOn.Press);
+
+    expect(shown).toBe(true);
+  });
+
+  it('on native with the default open on, keeps the tip closed on a tap', () => {
+    const shown = tapOnNative();
+
+    expect(shown).toBe(false);
   });
 });

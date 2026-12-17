@@ -9,6 +9,7 @@ export { ImageChoiceCard } from './ImageChoiceCard';
 export type { ImageChoiceCardLink, ImageChoiceCardProps } from './ImageChoiceCard';
 export { Tooltip } from './Tooltip';
 export type { TooltipProps } from './Tooltip';
+export { TooltipOpenOn } from './Tooltip';
 export { Popover, placePopover, popoverSurface, useHoverPin, HOVER_CLOSE_DELAY_MS } from './Popover';
 export type { PopoverProps, PopoverAnchor, PopoverPlacement, HoverPin } from './Popover';
 export { DisclosureButton, ExpandArrow } from './DisclosureButton';
