@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.10.0
+
+- Tooltip: the look A tip (INFO-TIP-SHARED-1) on any child, on hover, keyboard focus or long press.
+- Popover: a panel on the shared menu surface (D-MC-POPOVER-SURFACE), placed by its anchor, Esc and outside press close it and refocus the anchor; useHoverPin for hover-then-pin; placePopover, popoverSurface.
+- DisclosureButton and ExpandArrow: look D wash (D-MC-1101), fleet focus ring, the shared arrow, wash held while open.
+- New peers: @dloizides/ui-motion >=1.7.2, @dloizides/design-tokens >=1.26.0.
+
 ## 1.9.0
 
 - `InfoTip`: on web a text longer than the screen has room for is capped to the larger side and scrolls, so the tip never runs off the viewport. The trigger now carries `aria-expanded` and, while open, `aria-describedby` pointing at the tip. No prop changes. Story `InfoTipLongText.showcase.tsx`.

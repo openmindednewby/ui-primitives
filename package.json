@@ -1,6 +1,6 @@
 {
   "name": "@dloizides/ui-primitives",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "description": "Themable, brand-agnostic React UI primitives for the dloizides.com portfolio. Includes the portfolio-wide PoweredByFooter attribution component and a themed monogram Avatar.",
   "keywords": [
     "react",
@@ -76,10 +76,12 @@
     "version": "npm run build"
   },
   "peerDependencies": {
+    "@dloizides/design-tokens": ">=1.26.0",
     "@dloizides/ui-feedback": ">=1.2.0",
+    "@dloizides/ui-motion": ">=1.7.2",
     "react": ">=18.0.0",
-    "react-native": ">=0.74.0",
-    "react-dom": ">=18.0.0"
+    "react-dom": ">=18.0.0",
+    "react-native": ">=0.74.0"
   },
   "peerDependenciesMeta": {
     "@dloizides/ui-feedback": {
@@ -93,7 +95,9 @@
     }
   },
   "devDependencies": {
+    "@dloizides/design-tokens": "^1.35.0",
     "@dloizides/ui-feedback": "^1.28.0",
+    "@dloizides/ui-motion": "^1.7.2",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.1.0",
