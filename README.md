@@ -46,7 +46,7 @@ See `project_built_by_attribution.md` in the project memory for the full policy.
 
 ## `<Avatar />`
 
-A themed, circular monogram avatar (RN-web + native) for the finreg CRM — contacts table, contact-detail header, activity timeline — and anywhere a person or organisation needs a compact visual identity. Colours come from the app's `@dloizides/ui-feedback` `UiProvider` theme (`useUi`), so it re-tints automatically with the brand and in dark mode. Nothing is hardcoded.
+A themed, circular monogram avatar (RN-web + native) for CRM screens — contacts table, contact-detail header, activity timeline — and anywhere a person or organisation needs a compact visual identity. Colours come from the app's `@dloizides/ui-feedback` `UiProvider` theme (`useUi`), so it re-tints automatically with the brand and in dark mode. Nothing is hardcoded.
 
 ```tsx
 import { Avatar } from '@dloizides/ui-primitives';

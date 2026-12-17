@@ -1,17 +1,4 @@
-/**
- * Avatar — a themed, circular monogram avatar for the shared kit (finreg CRM
- * contacts table, contact-detail header, activity timeline, and anywhere a person
- * or organisation needs a compact visual identity).
- *
- * RN-web + native: built from react-native primitives (`View`/`Text`/`Image`) so it
- * renders in the Expo apps and on the web via react-native-web. Every colour comes
- * from the app's `@dloizides/ui-feedback` UiProvider theme (`useUi`) — the background
- * is a deterministic brand/semantic swatch keyed off the name, and the initials ink is
- * whichever theme neutral contrasts better (see `avatarColor.ts`). Nothing is hardcoded.
- *
- * When `imageUrl` is supplied the photo fills the circle; the monogram remains the
- * fallback for every name.
- */
+/** A themed, circular monogram avatar; with `imageUrl` the photo fills the circle. */
 import React, { useMemo } from 'react';
 
 import { Image, StyleSheet, Text, View } from 'react-native';

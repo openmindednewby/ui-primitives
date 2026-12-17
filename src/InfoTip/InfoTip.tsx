@@ -75,7 +75,7 @@ export const InfoTip = ({
   const set = (patch: Partial<OpenState>): void => setState((prev) => ({ ...prev, ...patch }));
   const { onTriggerKey, onTextKey } = useInfoTipScrollFocus(triggerRef, textRef);
   const triggerKeys = onWeb ? { onKeyDown: onTriggerKey } : {};
-  const textKeys = onWeb ? { onBlur: () => set({ focused: false }), onFocus: () => set({ focused: true }), onKeyDown: onTextKey, tabIndex: -1 as const } : {};
+  const textKeys = onWeb ? { onBlur: (): void => set({ focused: false }), onFocus: (): void => set({ focused: true }), onKeyDown: onTextKey, tabIndex: -1 as const } : {};
   const bubble = (above: boolean, layer: ViewStyle | ViewStyle[]): React.ReactElement => (
     <InfoTipBubble id={bubbleId} ref={bubbleRef} above={above} content={content} layer={layer} testID={testID} text={text} textKeys={textKeys} textRef={textRef} title={title} />
   );

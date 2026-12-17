@@ -1,6 +1,7 @@
 import type { RefObject } from 'react';
 
 const TAB = 'Tab';
+const ESCAPE = 'Escape';
 
 interface TabEvent {
   key: string;
@@ -17,18 +18,18 @@ export interface InfoTipScrollKeys {
   onTextKey: (event: TabEvent) => void;
 }
 
-/** Tab goes from the trigger into a text that scrolls, and from there on as if the trigger still had focus. */
+/** Tab goes from the trigger into a text that scrolls; Tab and Escape in the text give the trigger its focus back. */
 export function useInfoTipScrollFocus(triggerRef: RefObject<unknown>, textRef: RefObject<unknown>): InfoTipScrollKeys {
   return {
-    onTriggerKey: (event) => {
+    onTriggerKey: (event): void => {
       const text = elementOf(textRef);
       if (event.key !== TAB || event.shiftKey || !scrolls(text)) {return;}
       event.preventDefault();
       text.focus();
     },
-    onTextKey: (event) => {
-      if (event.key !== TAB) {return;}
-      if (event.shiftKey) {event.preventDefault();}
+    onTextKey: (event): void => {
+      if (event.key !== TAB && event.key !== ESCAPE) {return;}
+      if (event.key === TAB && event.shiftKey) {event.preventDefault();}
       elementOf(triggerRef)?.focus();
     },
   };
