@@ -12,5 +12,5 @@ export type { TooltipProps } from './Tooltip';
 export { TooltipOpenOn } from './Tooltip';
 export { Popover, placePopover, popoverSurface, useHoverPin, HOVER_CLOSE_DELAY_MS } from './Popover';
 export type { PopoverProps, PopoverAnchor, PopoverPlacement, HoverPin } from './Popover';
-export { DisclosureButton, ExpandArrow } from './DisclosureButton';
-export type { DisclosureButtonProps, ExpandArrowProps } from './DisclosureButton';
+export { DisclosureButton, ExpandArrow, NavArrow } from './DisclosureButton';
+export type { DisclosureButtonProps, ExpandArrowProps, NavArrowProps } from './DisclosureButton';
