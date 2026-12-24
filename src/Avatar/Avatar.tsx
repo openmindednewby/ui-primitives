@@ -3,9 +3,8 @@ import React, { useMemo } from 'react';
 
 import { Image, StyleSheet, View } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 
-import { Text } from '../theme/Text';
 import { resolveAvatarColors } from './avatarColor';
 import { deriveInitials } from './avatarInitials';
 

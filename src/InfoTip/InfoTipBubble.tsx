@@ -2,9 +2,8 @@ import React, { forwardRef } from 'react';
 
 import { Animated, Platform, StyleSheet, View, type ViewStyle } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 
-import { Text } from '../theme/Text';
 import { useLiftIn } from './useLiftIn';
 import { useReducedMotion } from './useReducedMotion';
 

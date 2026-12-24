@@ -4,6 +4,7 @@
 
 - `Avatar`: opt-in `look` (`backgroundColor`, `color`, `fontWeight`) instead of the tint picked from the name. Story `AvatarLook.showcase.tsx`.
 - All text takes `theme.typography.textFont` when the theme sets one; without it nothing changes.
+- Peer `@dloizides/ui-feedback` is now `>=1.41.0`, which holds the shared text part and corner helper.
 
 ## 1.10.0
 

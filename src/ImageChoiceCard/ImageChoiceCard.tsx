@@ -2,9 +2,8 @@ import React, { useMemo } from 'react';
 
 import { Image, Pressable, StyleSheet, View } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
 
-import { Text } from '../theme/Text';
 
 const MIN_TARGET_PX = 44;
 const IMAGE_ASPECT_RATIO = 16 / 9;
