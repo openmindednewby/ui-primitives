@@ -1,10 +1,11 @@
 /** A themed, circular monogram avatar; with `imageUrl` the photo fills the circle. */
 import React, { useMemo } from 'react';
 
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
 
+import { Text } from '../theme/Text';
 import { resolveAvatarColors } from './avatarColor';
 import { deriveInitials } from './avatarInitials';
 
@@ -21,6 +22,13 @@ const IMAGE_RESIZE_MODE = 'cover' as const;
 const INITIALS_FONT_WEIGHT = '600' as const;
 const EMPTY = '';
 
+/** Opt-in look of the initials circle. */
+export interface AvatarLook {
+  backgroundColor: string;
+  color: string;
+  fontWeight?: '600' | '700';
+}
+
 export interface AvatarProps {
   /** Full name — derives the initials, the tint, and the accessible label. */
   name: string;
@@ -28,6 +36,8 @@ export interface AvatarProps {
   size?: number;
   /** Optional photo; when set it fills the circle (initials stay the fallback). */
   imageUrl?: string;
+  /** Fixed colours and weight of the initials instead of the tint picked from the name. */
+  look?: AvatarLook;
   /** Test / accessibility hook. */
   testID?: string;
 }
@@ -36,14 +46,16 @@ export const Avatar = ({
   name,
   size = DEFAULT_SIZE,
   imageUrl,
+  look,
   testID,
 }: AvatarProps): React.ReactElement => {
   const { theme } = useUi();
 
   const { backgroundColor, color } = useMemo(
-    () => resolveAvatarColors(name, theme),
-    [name, theme],
+    () => look ?? resolveAvatarColors(name, theme),
+    [look, name, theme],
   );
+  const fontWeight = look?.fontWeight ?? INITIALS_FONT_WEIGHT;
   const initials = useMemo(() => deriveInitials(name), [name]);
 
   const styles = useMemo(
@@ -65,10 +77,10 @@ export const Avatar = ({
         initials: {
           color,
           fontSize: size * INITIALS_FONT_RATIO,
-          fontWeight: INITIALS_FONT_WEIGHT,
+          fontWeight,
         },
       }),
-    [size, backgroundColor, color],
+    [size, backgroundColor, color, fontWeight],
   );
 
   const resolvedUrl = imageUrl === undefined ? EMPTY : imageUrl;

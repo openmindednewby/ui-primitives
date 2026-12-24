@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.14.0
+
+- `Avatar`: opt-in `look` (`backgroundColor`, `color`, `fontWeight`) instead of the tint picked from the name. Story `AvatarLook.showcase.tsx`.
+- All text takes `theme.typography.textFont` when the theme sets one; without it nothing changes.
+
 ## 1.10.0
 
 - Tooltip: the look A tip (INFO-TIP-SHARED-1) on any child, on hover, keyboard focus or long press.
