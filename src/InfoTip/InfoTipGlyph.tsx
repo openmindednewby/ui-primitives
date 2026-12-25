@@ -1,8 +1,9 @@
 import React from 'react';
 
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { useUi } from '@dloizides/ui-feedback';
+import { UiText as Text, useUi } from '@dloizides/ui-feedback';
+
 
 const GLYPH_SIZE = 20;
 const GLYPH_RADIUS = 10;
